@@ -143,6 +143,9 @@ jobs:
             -DnewVersion="$prVersion" -DprocessAllModules -DgenerateBackupPoms=false
           echo STEPS_PR_OUTPUT_SNAPSHOT_VERSION="true" >> $GITHUB_ENV
           echo STEPS_PR_SNAPSHOT_VERSION="$prVersion" >> $GITHUB_ENV
+        env:
+          FR_ARTIFACTORY_USER: ${{ secrets.FR_ARTIFACTORY_USER }}
+          FR_ARTIFACTORY_USER_ENCRYPTED_PASSWORD: ${{ secrets.FR_ARTIFACTORY_USER_ENCRYPTED_PASSWORD }}
       # Run Lint
       - name: Run Lint
         if: env.STEPS_PR_RUN_LINT == 'true'
